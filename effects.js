@@ -1,0 +1,65 @@
+// Falling lavender & lilac petals
+for (let i = 0; i < 20; i++) {
+  const e = document.createElement("i");
+  e.className = "petal";
+  e.style.left = Math.random() * 100 + "vw";
+  e.style.animationDuration = 6 + Math.random() * 8 + "s";
+  e.style.animationDelay = -Math.random() * 12 + "s";
+  document.body.appendChild(e);
+}
+
+// Staggered scroll reveal animation
+if ("IntersectionObserver" in window) {
+  const o = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        const t = entry.target;
+        setTimeout(() => {
+          t.classList.add("show");
+          t.classList.remove("hide");
+        }, idx * 80);
+        o.unobserve(t);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll("h2, .c, .pack, .side, form").forEach((el) => {
+    el.classList.add("hide");
+    o.observe(el);
+  });
+}
+
+// Top scroll progress bar
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  document.getElementById("bar").style.transform =
+    "scaleX(" + h.scrollTop / (h.scrollHeight - h.clientHeight || 1) + ")";
+});
+
+// Floating makeup items & twinkling lavender/gold sparkles in each section
+const MK = [
+  "url(https://burst.shopifycdn.com/photos/lipstick-shade-of-red.jpg?width=373&format=pjpg)",
+  "url(https://burst.shopifycdn.com/photos/makeup-brush-set.jpg?width=373&format=pjpg)",
+  "url(https://burst.shopifycdn.com/photos/brushes-blossoms.jpg?width=373&format=pjpg)",
+  "url(https://burst.shopifycdn.com/photos/makeup-powder-foundation-brushes.jpg?width=373&format=pjpg)"
+];
+
+document.querySelectorAll("section").forEach((s, i) => {
+  for (let k = 0; k < 2; k++) {
+    const e = document.createElement("i");
+    e.className = "mk";
+    e.style.backgroundImage = MK[(i * 2 + k) % MK.length];
+    e.style[k ? "right" : "left"] = "2%";
+    e.style[k ? "bottom" : "top"] = "24px";
+    e.style.animationDelay = -(i + k * 2) + "s";
+    s.appendChild(e);
+  }
+  for (let j = 0; j < 4; j++) {
+    const sp = document.createElement("i");
+    sp.className = "spark";
+    sp.style.left = 8 + Math.random() * 84 + "%";
+    sp.style.top = 10 + Math.random() * 80 + "%";
+    sp.style.animationDelay = -Math.random() * 3 + "s";
+    s.appendChild(sp);
+  }
+});
