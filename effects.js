@@ -63,3 +63,33 @@ document.querySelectorAll("section").forEach((s, i) => {
     s.appendChild(sp);
   }
 });
+// Auto-inject mobile side menu drawer for all pages
+(function () {
+  const header = document.querySelector("header");
+  const nav = header && header.querySelector("nav");
+  if (!header || !nav) return;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "menu-btn";
+  btn.setAttribute("aria-label", "Open menu");
+  btn.setAttribute("aria-expanded", "false");
+  btn.textContent = "☰";
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "drawer-backdrop";
+
+  header.appendChild(btn);
+  document.body.appendChild(backdrop);
+
+  function setMenu(open) {
+    nav.classList.toggle("open", open);
+    backdrop.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.textContent = open ? "✕" : "☰";
+  }
+
+  btn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  backdrop.addEventListener("click", () => setMenu(false));
+  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+})();
