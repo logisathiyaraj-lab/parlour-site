@@ -1,4 +1,4 @@
-// Falling lavender & lilac petals
+// Falling peach & light sage petals
 for (let i = 0; i < 20; i++) {
   const e = document.createElement("i");
   e.className = "petal";
@@ -32,11 +32,14 @@ if ("IntersectionObserver" in window) {
 // Top scroll progress bar
 addEventListener("scroll", () => {
   const h = document.documentElement;
-  document.getElementById("bar").style.transform =
-    "scaleX(" + h.scrollTop / (h.scrollHeight - h.clientHeight || 1) + ")";
+  const bar = document.getElementById("bar");
+  if (bar) {
+    bar.style.transform =
+      "scaleX(" + h.scrollTop / (h.scrollHeight - h.clientHeight || 1) + ")";
+  }
 });
 
-// Floating makeup items & twinkling lavender/gold sparkles in each section
+// Floating makeup items & twinkling gold sparkles in each section
 const MK = [
   "url(https://burst.shopifycdn.com/photos/lipstick-shade-of-red.jpg?width=373&format=pjpg)",
   "url(https://burst.shopifycdn.com/photos/makeup-brush-set.jpg?width=373&format=pjpg)",
@@ -63,7 +66,8 @@ document.querySelectorAll("section").forEach((s, i) => {
     s.appendChild(sp);
   }
 });
-// Auto-inject mobile side menu drawer for all pages
+
+// Fast Mobile Side Drawer (mounted directly on body to avoid blur/stacking lag)
 (function () {
   const header = document.querySelector("header");
   const nav = header && header.querySelector("nav");
@@ -75,21 +79,36 @@ document.querySelectorAll("section").forEach((s, i) => {
   btn.setAttribute("aria-label", "Open menu");
   btn.setAttribute("aria-expanded", "false");
   btn.textContent = "☰";
+  header.appendChild(btn);
 
   const backdrop = document.createElement("div");
   backdrop.className = "drawer-backdrop";
 
-  header.appendChild(btn);
+  const drawer = document.createElement("div");
+  drawer.className = "mobile-drawer";
+
+  const closeBtn = document.createElement("button");
+  closeBtn.type = "button";
+  closeBtn.className = "drawer-close";
+  closeBtn.setAttribute("aria-label", "Close menu");
+  closeBtn.textContent = "✕";
+  drawer.appendChild(closeBtn);
+
+  nav.querySelectorAll("a").forEach((link) => {
+    drawer.appendChild(link.cloneNode(true));
+  });
+
   document.body.appendChild(backdrop);
+  document.body.appendChild(drawer);
 
   function setMenu(open) {
-    nav.classList.toggle("open", open);
+    drawer.classList.toggle("open", open);
     backdrop.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", String(open));
-    btn.textContent = open ? "✕" : "☰";
   }
 
-  btn.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  btn.addEventListener("click", () => setMenu(true));
+  closeBtn.addEventListener("click", () => setMenu(false));
   backdrop.addEventListener("click", () => setMenu(false));
-  nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
 })();
