@@ -8,7 +8,7 @@ for (let i = 0; i < 20; i++) {
   document.body.appendChild(e);
 }
 
-// Staggered scroll reveal animation
+// Staggered scroll reveal animation (h2 excluded to prevent first-screen flicker)
 if ("IntersectionObserver" in window) {
   const o = new IntersectionObserver((entries) => {
     entries.forEach((entry, idx) => {
@@ -23,7 +23,7 @@ if ("IntersectionObserver" in window) {
     });
   }, { threshold: 0.1 });
 
-  document.querySelectorAll("h2, .c, .pack, .side, form").forEach((el) => {
+  document.querySelectorAll(".c, .pack, .side, form").forEach((el) => {
     el.classList.add("hide");
     o.observe(el);
   });
